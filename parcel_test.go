@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -48,7 +49,7 @@ func TestAddGetDelete(t *testing.T) {
 	// проверьте, что значения всех полей в полученном объекте совпадают со значениями полей в переменной parcel
 	gParcel, err := store.Get(id)
 	require.NoError(t, err)
-	require.Equal(t, parcel, gParcel)
+	assert.Equal(t, parcel, gParcel)
 	// delete
 	// удалите добавленную посылку, убедитесь в отсутствии ошибки
 	// проверьте, что посылку больше нельзя получить из БД
@@ -83,7 +84,7 @@ func TestSetAddress(t *testing.T) {
 	// получите добавленную посылку и убедитесь, что адрес обновился
 	gParcel, err := store.Get(id)
 	require.NoError(t, err)
-	require.Equal(t, parcel, gParcel)
+	assert.Equal(t, parcel, gParcel)
 }
 
 // TestSetStatus проверяет обновление статуса
@@ -110,7 +111,7 @@ func TestSetStatus(t *testing.T) {
 	// получите добавленную посылку и убедитесь, что статус обновился
 	gParcel, err := store.Get(id)
 	require.NoError(t, err)
-	require.Equal(t, parcel, gParcel)
+	assert.Equal(t, parcel, gParcel)
 }
 
 // TestGetByClient проверяет получение посылок по идентификатору клиента
@@ -152,7 +153,7 @@ func TestGetByClient(t *testing.T) {
 	// убедитесь, что количество полученных посылок совпадает с количеством добавленных
 	storedParcels, err := store.GetByClient(client)
 	require.NoError(t, err)
-	require.Equal(t, len(parcels), len(storedParcels))
+	assert.Equal(t, parcels, storedParcels)
 
 	// check
 	// в parcelMap лежат добавленные посылки, ключ - идентификатор посылки, значение - сама посылка
@@ -160,7 +161,7 @@ func TestGetByClient(t *testing.T) {
 	// убедитесь, что значения полей полученных посылок заполнены верно
 	for _, parcel := range storedParcels {
 		expParcel, exsts := parcelMap[parcel.Number]
-		require.True(t, exsts, "посылка №%d должна находиться в parcelMap", parcel.Number)
-		require.Equal(t, expParcel, parcel)
+		assert.True(t, exsts, "посылка №%d должна находиться в parcelMap", parcel.Number)
+		assert.Equal(t, expParcel, parcel)
 	}
 }
